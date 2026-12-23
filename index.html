@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zai: Profil Kreator</title>
+<meta name="claude:search" content="Halaman profil kreator bergaya layar pilih karakter game. Kartu bisa dimiringkan, skill bisa dipilih, ada slot foto kosong dan contoh kontak. Tema gelap neon.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05020d;--u:#a855f7;--p:#fff;--k:#22e6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--p);font:17px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:620px;margin:auto;padding:28px 18px 60px}
+.kartu{padding:3px;background:linear-gradient(130deg,var(--u),var(--k),#fff,var(--u));background-size:300%;animation:alir 5s linear infinite;border-radius:30px;transition:transform .15s}
+.isi{background:#100724;padding:44px 22px 30px;text-align:center;border-radius:27px}
+@keyframes alir{to{background-position:300% 0}}
+.avatar{width:128px;height:128px;margin:auto;border-radius:50%;border:3px solid #fff;box-shadow:0 0 30px var(--u),inset 0 0 30px var(--u);display:grid;place-items:center;font-size:3.6rem;font-weight:700}
+h1{font-size:clamp(3.5rem,20vw,6.5rem);margin:8px 0 0;line-height:1.1;text-shadow:3px 0 var(--u),-3px 0 var(--k),0 0 30px var(--u)}
+h1 small{display:inline-block;font-size:1.6rem;width:1.5em;height:1.5em;line-height:1.5em;border-radius:50%;background:var(--u);text-shadow:none;vertical-align:middle;margin-left:10px}
+h2{margin:44px 0 12px;text-shadow:0 0 14px var(--u)}
+.skill{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:700 1rem "Chakra Petch",system-ui,sans-serif;color:#fff;background:#150a30;border:1px solid var(--u);padding:16px 8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--u);box-shadow:0 0 24px var(--u)}
+button:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.info,.kontak{border-left:4px solid var(--k);background:#150a30;padding:14px 16px;margin-top:14px;overflow-wrap:anywhere}
+.slide{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px}
+.foto{flex:0 0 78%;aspect-ratio:16/10;scroll-snap-align:center;border:1px dashed var(--u);box-shadow:inset 0 0 40px #7c3aed88;display:grid;place-items:center;color:#cdbcf5}
+@media(prefers-reduced-motion:reduce){.kartu{animation:none}}
+button,.info,.kontak,.foto{border-radius:20px}
+.info,.kontak{border-left:0;border:1px solid var(--k)}
+.lagu{margin-top:20px;background:#150a30;border:1px solid var(--u);border-radius:28px;padding:18px;text-align:center;box-shadow:0 0 20px #7c3aed88}
+#main{width:68px;height:68px;border-radius:50%;background:var(--u);padding:0;font-size:1.5rem;box-shadow:0 0 24px var(--u)}
+#geser{width:100%;accent-color:#c084fc}
+#pilih{border-radius:30px;padding:8px 18px;margin-top:10px}
+.bola{display:flex;gap:7px;justify-content:center;align-items:flex-end;height:30px;margin:10px}
+.bola i{width:11px;height:11px;border-radius:50%;background:var(--k);box-shadow:0 0 10px var(--k)}
+.main .bola i{animation:pantul .6s ease-in-out infinite alternate}
+.bola i:nth-child(2n){animation-delay:.2s!important;background:var(--u)}
+.bola i:nth-child(3n){animation-delay:.4s!important}
+.lagu{background:none;border:0;box-shadow:none;padding:0}
+.piring{width:190px;height:190px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle,#a855f7 0 27%,#05020d 28% 31%,transparent 32%),repeating-radial-gradient(circle,#1b0d38 0 5px,#0b0518 6px 9px);border:3px solid #c084fc;box-shadow:0 0 34px #a855f7;animation:putar 6s linear infinite paused}
+.main .piring{animation-play-state:running}
+@keyframes putar{to{transform:rotate(360deg)}}
+#main{background:#1ed760;color:#05020d;box-shadow:0 0 24px #1ed760}
+.skill button,.kontak,.info{border-radius:999px;text-align:center}
+.foto{border-radius:28px}
+@media(prefers-reduced-motion:reduce){.piring{animation:none}}
+@keyframes pantul{to{transform:translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){.main .bola i{animation:none}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<div class="kartu"><div class="isi">
+<div class="avatar">Z</div>
+<h1>ZAI<small aria-label="centang">✓</small></h1>
+<div>Muhammad Amri Fauzan, 17 tahun<br>Editor dan desainer yang lagi naik level</div>
+</div></div>
+<section class="lagu">
+<div class="piring" aria-hidden="true">♫</div>
+<strong>Eyes Blue x Heather x Terpikat Senyummu</strong>
+<div class="bola" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<input id="geser" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
+<button id="main" aria-label="Putar atau jeda">▶</button><br>
+<button id="pilih">Pilih file lagu</button><input id="file" type="file" accept="audio/*" hidden>
+<audio id="audio" src="lagu.mp3" preload="metadata" loop></audio>
+</section>
+<h2>Pilih skill</h2>
+<div class="skill">
+<button aria-pressed="true" data-t="Memotong, menyusun, dan memberi ritme supaya video enak ditonton.">Editing</button>
+<button aria-pressed="false" data-t="Meracik warna, huruf, dan tata letak jadi visual yang menonjol.">Desain</button>
+<button aria-pressed="false" data-t="Menghidupkan gambar diam dengan gerakan dan transisi.">Edit animasi</button>
+<button aria-pressed="false" data-t="Bereksperimen dengan alat AI untuk mewujudkan ide yang tidak biasa.">Edit AI</button>
+</div>
+<div class="info" aria-live="polite">Memotong, menyusun, dan memberi ritme supaya video enak ditonton.</div>
+<h2>Cerita singkat</h2>
+<p>Berawal dari iseng memotong video di HP, sekarang tiap proyek jadi misi baru. Targetnya sederhana: karya hari ini harus lebih keren dari kemarin.</p>
+<h2>Galeri karya</h2>
+<div class="slide" tabindex="0" aria-label="Slide foto"><div class="foto">Karya 1</div><div class="foto">Karya 2</div><div class="foto">Karya 3</div></div>
+<h2>Kontak</h2>
+<div class="kontak">Email: zai.contoh@example.com<br>Instagram: @akun_contoh_zai</div>
+</main>
+<script>
+const info=document.querySelector('.info'),tombol=document.querySelectorAll('.skill button');
+tombol.forEach(b=>b.onclick=()=>{tombol.forEach(x=>x.setAttribute('aria-pressed',x===b));info.textContent=b.dataset.t});
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,k=document.querySelector('.kartu');
+if(!diam){
+k.onpointermove=e=>{const r=k.getBoundingClientRect();k.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`};
+k.onpointerleave=k.onpointercancel=()=>k.style.transform='';
+}
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+const t=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2.5+.5}));
+function gambar(){
+c.width=innerWidth;c.height=innerHeight;
+t.forEach((p,i)=>{if(!diam)p.y=(p.y-p.s/2500+1)%1;g.fillStyle=i%3?'#a855f7':'#22e6ff';g.shadowColor=g.fillStyle;g.shadowBlur=12;g.fillRect(p.x*c.width,p.y*c.height,p.s,p.s*3)});
+if(!diam)requestAnimationFrame(gambar);
+}
+gambar();
+
+const a=document.getElementById('audio'),m=document.getElementById('main'),f=document.getElementById('file'),r=document.getElementById('geser'),box=document.querySelector('.lagu');
+document.getElementById('pilih').onclick=()=>f.click();
+f.onchange=()=>{if(f.files[0]){a.src=URL.createObjectURL(f.files[0]);a.play().catch(()=>{})}};
+m.onclick=()=>{a.paused?a.play().catch(()=>f.click()):a.pause()};
+const mulai=()=>{if(a.paused)a.play().catch(()=>{})};
+mulai();
+document.addEventListener('click',e=>{if(!e.target.closest('.lagu'))mulai()},{once:true});
+a.onplay=()=>{box.classList.add('main');m.textContent='❚❚'};
+a.onpause=()=>{box.classList.remove('main');m.textContent='▶'};
+a.ontimeupdate=()=>{if(a.duration)r.value=a.currentTime/a.duration*100};
+r.oninput=()=>{if(a.duration)a.currentTime=r.value/100*a.duration};
+</script>
+</body>
+</html>
